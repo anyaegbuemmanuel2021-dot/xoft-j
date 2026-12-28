@@ -1,0 +1,25 @@
+# systemd unit (Linux). Install: copy the project to /opt/xoft, create a user, then
+#   sudo useradd --system --home /opt/xoft xoft && sudo chown -R xoft /opt/xoft/data
+#   sudo cp deploy/xoft.service /etc/systemd/system/ && sudo systemctl enable --now xoft
+[Unit]
+Description=XOFT AI personal assistant
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=xoft
+WorkingDirectory=/opt/xoft
+EnvironmentFile=-/opt/xoft/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ReadWritePaths=/opt/xoft/data
+
+[Install]
+WantedBy=multi-user.target

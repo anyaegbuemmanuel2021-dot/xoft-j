@@ -1,0 +1,34 @@
+{
+  "name": "xoft-ai-advanced",
+  "version": "2.4.0",
+  "description": "XOFT AI - Personal AI Operating System",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/api.test.js tests/nira-tools.test.js tests/advanced.test.js tests/hardening.test.js tests/sandbox.test.js tests/browser-pw.test.js tests/desktop.test.js tests/email-storage.test.js tests/voice-audio.test.js tests/providers.test.js tests/streaming.test.js tests/e2e.test.js tests/scripts.test.js tests/android-core.test.js tests/upgrade.test.js",
+    "test:ui": "node tests/ui.smoke.mjs",
+    "test:all": "npm test && npm run test:ui",
+    "live-check": "node scripts/live-check.mjs",
+    "backup": "node scripts/backup.mjs",
+    "check-computer": "node scripts/check-computer.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "imapflow": "^2.12.2",
+    "linkedom": "^0.18.15",
+    "mailparser": "^3.15.0",
+    "nodemailer": "^10.6.1",
+    "playwright-core": "^1.65.1",
+    "ws": "^8.23.0"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "hoodiecrow-imap": "^3.3.1",
+    "jsdom": "^31.0.1"
+  },
+  "private": true
+}

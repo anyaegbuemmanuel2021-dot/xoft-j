@@ -1,0 +1,6 @@
+# Caddy reverse proxy with automatic HTTPS (also proxies the /ws/voice WebSocket).
+# In .env set:  HOST=127.0.0.1  XOFT_TRUST_PROXY=true  XOFT_HTTPS=true
+xoft.example.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}

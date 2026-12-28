@@ -1,0 +1,10 @@
+# SWOT — what was actually inspected
+**Depth caveat:** I verified licences, layout, size and README claims of the four references and cloned Leon from GitHub. I did **not** audit their full source line by line, so "Strengths" below reflect their documented design and structure, not a code-quality review. Anything marked (claimed) is from their README.
+
+| | Strengths | Weaknesses | Opportunities for XOFT | Threats |
+|---|---|---|---|---|
+| **XOFT (this build)** | Tiny (1 dep), runs on modest hardware, approvals + sandbox + audit built in, 25 passing tests, customisable dashboard | New and young; no native voice, no real browser automation, no PDF, JSON DB, single user, no token-level streaming | Add Playwright agent, SQLite, Android app link, MCP | Scope: many capabilities are documented-but-unavailable |
+| **Leon** (MIT, TypeScript/Python, ~1.4k JS/TS files, 32 test files) | Agent/skill/tool architecture, persistent memory, same Node ecosystem as XOFT | Large (310 MB clone), v2 is in active development so claimed features may be unfinished | Skill/tool isolation ideas; tool call logging | Moving target; heavy dependency tree |
+| **Nira** (MIT, Python/FastAPI, ~51 .py) | (claimed) polished web workspace, tool orchestration, Kokoro voice, multi-provider | Python stack ≠ XOFT's Node; Firebase/OAuth coupling; 2 test files | Workspace/project UX ideas | Cloud-service dependencies |
+| **Jarvis-6** (**no licence**, Python, ~38 .py, 0 tests) | (claimed) offline wake word, local STT/TTS, Playwright browser agent, screen vision, confirmation/audit | Windows-centric, no tests, **no licence = cannot copy code** | Re-implement concepts natively in the Android app | Legal: all rights reserved by author |
+| **Dodaios** (Apache-2.0, huge: ~5.4k .py, ~2.6k JS/TS, ~4k test files) | Mature multi-agent orchestration, board/approvals, MCP | 187 MB, far larger than a personal assistant needs; trademark rules | Delegation/approval patterns (adopted in miniature) | Complexity; branding/trademark restrictions |

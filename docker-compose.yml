@@ -1,0 +1,28 @@
+services:
+  xoft:
+    build:
+      context: .
+      args:
+        INSTALL_CHROMIUM: "false"   # "true" adds Chromium so the real-browser engine works in the container
+    image: xoft-ai:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"        # publish through an HTTPS reverse proxy (deploy/Caddyfile), not directly
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      XOFT_DATA_DIR: /app/data
+      XOFT_TRUST_PROXY: "true"
+      XOFT_SETUP_TOKEN: ${XOFT_SETUP_TOKEN:-}   # REQUIRED for first-run setup from outside the container (setup is otherwise localhost-only)
+    volumes:
+      - xoft-data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
+volumes:
+  xoft-data:
