@@ -1,0 +1,51 @@
+name: Extract XOFT AI Advanced archive
+
+on:
+  push:
+    paths:
+      - "XOFT-AI-ADVANCED-0.1.zip"
+      - ".github/workflows/extract-xoft-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract archive into repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="XOFT-AI-ADVANCED-0.1.zip"
+          test -s "$archive"
+          mkdir -p /tmp/xoft-extract
+          unzip -q "$archive" -d /tmp/xoft-extract
+
+          shopt -s dotglob nullglob
+          entries=(/tmp/xoft-extract/*)
+          if [[ ${#entries[@]} -eq 1 && -d "${entries[0]}" ]]; then
+            source_dir="${entries[0]}"
+          else
+            source_dir="/tmp/xoft-extract"
+          fi
+
+          rsync -a --exclude='.git' --exclude='.github/workflows/extract-xoft-archive.yml' "$source_dir/" ./
+          rm -f "$archive"
+
+      - name: Commit extracted project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract XOFT AI Advanced project archive"
+            git push origin HEAD:main
+          fi
